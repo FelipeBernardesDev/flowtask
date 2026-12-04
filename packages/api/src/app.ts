@@ -10,8 +10,8 @@ import {
     jsonSchemaTransform,
     type ZodTypeProvider,
 } from 'fastify-type-provider-zod'
-import { z } from 'zod'
 import { env } from './config/env.js'
+import { routes } from './http/routes/index.js'
 
 export function buildApp() {
     const app = fastify({
@@ -51,23 +51,9 @@ export function buildApp() {
         routePrefix: '/docs',
     })
 
-    app.get(
-        '/health',
-        {
-            schema: {
-                tags: ['Health'],
-                summary: 'Health check',
-                response: {
-                    200: z.object({
-                        status: z.literal('ok'),
-                    }),
-                },
-            },
-        },
-        async () => {
-            return { status: 'ok' as const }
-        },
-    )
+    app.register(routes, {
+        prefix: '/api/v1',
+    })
 
     return app
 }
