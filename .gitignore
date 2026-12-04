@@ -8,3 +8,6 @@ coverage
 
 #ENVIRONMENT VARIABLES
 .env
+
+#Prisma
+/packages/api/src/generated/prisma
