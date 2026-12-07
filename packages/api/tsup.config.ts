@@ -7,4 +7,5 @@ export default defineConfig({
     target: 'node24',
     sourcemap: true,
     clean: true,
+    external: ['@prisma/client-runtime-utils'],
 })

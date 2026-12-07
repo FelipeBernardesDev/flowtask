@@ -1,4 +1,5 @@
 import { fastify } from 'fastify'
+import { fastifyCookie } from '@fastify/cookie'
 import { fastifySwagger } from '@fastify/swagger'
 import { fastifyCors } from '@fastify/cors'
 import { fastifyHelmet } from '@fastify/helmet'
@@ -11,7 +12,9 @@ import {
     type ZodTypeProvider,
 } from 'fastify-type-provider-zod'
 import { env } from './config/env.js'
+import { errorHandler } from './http/error-handler.js'
 import { routes } from './http/routes/index.js'
+import authPlugin from './plugins/auth.js'
 
 export function buildApp() {
     const app = fastify({
@@ -20,6 +23,8 @@ export function buildApp() {
 
     app.setValidatorCompiler(validatorCompiler)
     app.setSerializerCompiler(serializerCompiler)
+
+    app.setErrorHandler(errorHandler)
 
     app.register(fastifyCors, {
         origin: env.CORS_ORIGIN.includes('*') ? true : env.CORS_ORIGIN,
@@ -32,9 +37,15 @@ export function buildApp() {
     })
 
     app.register(fastifyRateLimit, {
-        max: 100,
+        max: env.RATE_LIMIT_MAX,
         timeWindow: '1 minute',
     })
+
+    app.register(fastifyCookie, {
+        secret: env.COOKIE_SECRET,
+    })
+
+    app.register(authPlugin)
 
     app.register(fastifySwagger, {
         openapi: {

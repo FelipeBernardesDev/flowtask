@@ -15,6 +15,10 @@ const envSchema = z.object({
                 .filter(Boolean),
         )
         .pipe(z.array(z.union([z.literal('*'), z.url()])).min(1)),
+    JWT_SECRET: z.string(),
+    JWT_EXPIRES_IN: z.string(),
+    COOKIE_SECRET: z.string(),
+    RATE_LIMIT_MAX: z.coerce.number().default(100),
 })
 
 const _env = envSchema.safeParse(process.env)
