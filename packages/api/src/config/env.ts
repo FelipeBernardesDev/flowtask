@@ -16,7 +16,7 @@ const envSchema = z.object({
         )
         .pipe(z.array(z.union([z.literal('*'), z.url()])).min(1)),
     JWT_SECRET: z.string(),
-    JWT_EXPIRES_IN: z.string(),
+    JWT_EXPIRES_IN_SECONDS: z.coerce.number().int().positive(),
     COOKIE_SECRET: z.string(),
     RATE_LIMIT_MAX: z.coerce.number().default(100),
 })

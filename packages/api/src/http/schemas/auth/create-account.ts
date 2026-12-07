@@ -4,9 +4,9 @@ export const createAccountSchema = z
     .object({
         name: z
             .string()
+            .trim()
             .min(3, 'Username must be at least 3 characters long')
-            .max(100, 'Username must be at most 30 characters long')
-            .trim(),
+            .max(100, 'Username must be at most 100 characters long'),
 
         email: z.email('Please provide a valid email address').trim().toLowerCase(),
 
