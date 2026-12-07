@@ -12,7 +12,8 @@ export async function createAccountRoute(app: FastifyInstance) {
             schema: {
                 tags: ['Auth'],
                 summary: 'Create a new account',
-                description: '',
+                description:
+                    'Registers a new user account with name, email, and password, and sets an HTTP-only access token cookie.',
                 body: createAccountSchema,
                 response: {
                     201: z.object({
