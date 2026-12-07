@@ -7,8 +7,14 @@ import { z } from 'zod'
 
 export async function createAccountRoute(app: FastifyInstance) {
     app.withTypeProvider<ZodTypeProvider>().post(
-        '',
+        '/create-account',
         {
+            config: {
+                rateLimit: {
+                    max: 5,
+                    timeWindow: '1 minute',
+                },
+            },
             schema: {
                 tags: ['Auth'],
                 summary: 'Create a new account',
