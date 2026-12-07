@@ -54,6 +54,15 @@ export function buildApp() {
                 description: 'Flowtask API documentation',
                 version: '1.0.0',
             },
+            components: {
+                securitySchemes: {
+                    cookieAuth: {
+                        type: 'apiKey',
+                        in: 'cookie',
+                        name: 'access_token',
+                    },
+                },
+            },
         },
         transform: jsonSchemaTransform,
     })
