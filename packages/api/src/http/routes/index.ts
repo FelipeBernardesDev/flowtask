@@ -3,6 +3,7 @@ import { healthRoute } from './health/health.js'
 import { createAccountRoute } from './auth/create-account.js'
 import { loginRoute } from './auth/login.js'
 import { logoutRoute } from './auth/logout.js'
+import { createTaskRoute } from './task/create-task.js'
 
 export async function routes(app: FastifyInstance) {
     //Health
@@ -11,4 +12,6 @@ export async function routes(app: FastifyInstance) {
     await app.register(createAccountRoute, { prefix: '/auth' })
     await app.register(loginRoute, { prefix: '/auth' })
     await app.register(logoutRoute, { prefix: '/auth' })
+    //Task
+    await app.register(createTaskRoute, { prefix: '/task' })
 }
