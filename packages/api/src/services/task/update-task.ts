@@ -1,6 +1,7 @@
 import { NotFoundError } from '@/errors/index.js'
 import { UpdateTaskInput } from '@/http/schemas/task/update-task.js'
 import { prisma } from '@/lib/prisma.js'
+import { serializeTask } from '@/lib/serialize.js'
 
 export async function updateTaskService(userId: string, taskId: string, data: UpdateTaskInput) {
     const existingTask = await prisma.task.findUnique({
@@ -43,5 +44,5 @@ export async function updateTaskService(userId: string, taskId: string, data: Up
         },
     })
 
-    return task
+    return serializeTask(task)
 }

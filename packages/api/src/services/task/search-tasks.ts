@@ -1,6 +1,7 @@
 import { Prisma } from '@/generated/prisma/client.js'
 import { SearchTasksQuery } from '@/http/schemas/task/search-tasks.js'
 import { prisma } from '@/lib/prisma.js'
+import { serializeTask } from '@/lib/serialize.js'
 
 export async function searchTasksService(userId: string, query: SearchTasksQuery) {
     const { q, page, limit } = query
@@ -39,7 +40,7 @@ export async function searchTasksService(userId: string, query: SearchTasksQuery
     const totalPages = Math.ceil(total / limit)
 
     return {
-        tasks,
+        tasks: tasks.map(serializeTask),
         meta: {
             page,
             limit,

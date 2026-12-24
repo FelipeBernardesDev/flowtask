@@ -1,5 +1,6 @@
 import { CreateTaskInput } from '@/http/schemas/task/create-task.js'
 import { prisma } from '@/lib/prisma.js'
+import { serializeTask } from '@/lib/serialize.js'
 
 export async function createTaskService(data: CreateTaskInput, userId: string) {
     const task = await prisma.task.create({
@@ -23,5 +24,5 @@ export async function createTaskService(data: CreateTaskInput, userId: string) {
         },
     })
 
-    return task
+    return serializeTask(task)
 }

@@ -1,6 +1,7 @@
 import { ConflictError, NotFoundError } from '@/errors/index.js'
 import { UpdateUserInput } from '@/http/schemas/user/update-user.js'
 import { prisma } from '@/lib/prisma.js'
+import { serializeUser } from '@/lib/serialize.js'
 
 export async function updateUserService(userId: string, data: UpdateUserInput) {
     const existingUser = await prisma.user.findUnique({
@@ -49,5 +50,5 @@ export async function updateUserService(userId: string, data: UpdateUserInput) {
         },
     })
 
-    return user
+    return serializeUser(user)
 }

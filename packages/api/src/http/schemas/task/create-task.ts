@@ -29,9 +29,9 @@ export const createTaskResponseSchema = z.object({
         description: z.string().nullable(),
         status: taskStatusSchema,
         priority: taskPrioritySchema,
-        dueDate: z.date().nullable(),
-        createdAt: z.date(),
-        updatedAt: z.date(),
+        dueDate: z.iso.datetime().nullable(),
+        createdAt: z.iso.datetime(),
+        updatedAt: z.iso.datetime(),
     }),
 })
 

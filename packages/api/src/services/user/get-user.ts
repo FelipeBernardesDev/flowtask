@@ -1,5 +1,6 @@
 import { NotFoundError } from '@/errors/index.js'
 import { prisma } from '@/lib/prisma.js'
+import { serializeUser } from '@/lib/serialize.js'
 
 export async function getUserService(userId: string) {
     const user = await prisma.user.findUnique({
@@ -19,5 +20,5 @@ export async function getUserService(userId: string) {
         throw new NotFoundError('User not found')
     }
 
-    return user
+    return serializeUser(user)
 }

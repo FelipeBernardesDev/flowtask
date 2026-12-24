@@ -1,6 +1,7 @@
 import { NotFoundError } from '@/errors/index.js'
 import { TaskStatus } from '@/http/schemas/task/task-status.js'
 import { prisma } from '@/lib/prisma.js'
+import { serializeTask } from '@/lib/serialize.js'
 
 export async function updateTaskStatusService(
     userId: string,
@@ -41,5 +42,5 @@ export async function updateTaskStatusService(
         },
     })
 
-    return task
+    return serializeTask(task)
 }
