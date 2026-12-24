@@ -1,5 +1,8 @@
+import { existsSync } from 'node:fs'
+import path from 'node:path'
 import { fastify } from 'fastify'
 import { fastifyCookie } from '@fastify/cookie'
+import { fastifyStatic } from '@fastify/static'
 import { fastifySwagger } from '@fastify/swagger'
 import { fastifyCors } from '@fastify/cors'
 import { fastifyHelmet } from '@fastify/helmet'
@@ -74,6 +77,28 @@ export function buildApp() {
     app.register(routes, {
         prefix: '/api/v1',
     })
+
+    const webDistPath = path.resolve(import.meta.dirname, '../../web/dist')
+
+    if (existsSync(webDistPath)) {
+        app.register(fastifyStatic, {
+            root: webDistPath,
+            prefix: '/',
+            wildcard: false,
+        })
+
+        app.setNotFoundHandler((request, reply) => {
+            if (request.url.startsWith('/api/') || request.url.startsWith('/docs')) {
+                return reply.status(404).send({
+                    statusCode: 404,
+                    code: 'NOT_FOUND',
+                    message: 'Route not found',
+                })
+            }
+
+            return reply.sendFile('index.html')
+        })
+    }
 
     return app
 }

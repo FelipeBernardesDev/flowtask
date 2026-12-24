@@ -4,8 +4,9 @@
   "private": true,
   "description": "Flowtask monorepo",
   "scripts": {
-    "dev": "pnpm -r --parallel dev",
+    "dev": "pnpm --filter @flowtask/api dev",
     "dev:api": "pnpm --filter @flowtask/api dev",
+    "dev:web": "pnpm --filter @flowtask/web dev",
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
     "clean": "pnpm -r run --if-present clean"
