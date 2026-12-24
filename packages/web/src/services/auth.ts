@@ -21,3 +21,7 @@ export function logoutService() {
         method: 'POST',
     })
 }
+
+export function getCurrentUserService() {
+    return apiRequest<AuthResponse>('/user')
+}

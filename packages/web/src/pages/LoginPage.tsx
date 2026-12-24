@@ -6,12 +6,14 @@ import { AuthLayout } from '@/components/auth/AuthLayout'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { useAuth } from '@/contexts/AuthContext'
 import { ApiError } from '@/lib/api'
 import { loginSchema, type LoginInput } from '@/schemas/auth'
 import { loginService } from '@/services/auth'
 
 export function LoginPage() {
     const navigate = useNavigate()
+    const { setUser } = useAuth()
     const [serverError, setServerError] = useState<string | null>(null)
 
     const {
@@ -26,8 +28,9 @@ export function LoginPage() {
         setServerError(null)
 
         try {
-            await loginService(data)
-            navigate('/')
+            const { user } = await loginService(data)
+            setUser(user)
+            navigate('/dashboard', { replace: true })
         } catch (error) {
             if (error instanceof ApiError) {
                 setServerError(error.message)
