@@ -7,6 +7,7 @@ import { createTaskRoute } from './task/create-task.js'
 import { deleteTaskRoute } from './task/delete-task.js'
 import { listTasksRoute } from './task/list-tasks.js'
 import { updateTaskStatusRoute } from './task/update-task-status.js'
+import { updateTaskRoute } from './task/update-task.js'
 
 export async function routes(app: FastifyInstance) {
     //Health
@@ -18,6 +19,7 @@ export async function routes(app: FastifyInstance) {
     //Task
     await app.register(createTaskRoute, { prefix: '/task' })
     await app.register(listTasksRoute, { prefix: '/task' })
+    await app.register(updateTaskRoute, { prefix: '/task' })
     await app.register(updateTaskStatusRoute, { prefix: '/task' })
     await app.register(deleteTaskRoute, { prefix: '/task' })
 }
